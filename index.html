@@ -1,0 +1,322 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>הזירה</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Rubik:wght@400;600;700&display=swap');
+
+body{
+    margin:0;
+    font-family:'Rubik',sans-serif;
+    background:#fff5f0;
+}
+
+header{
+    background:linear-gradient(135deg,#b30000,#ff6600);
+    color:white;
+    padding:50px 20px;
+    text-align:center;
+}
+
+header h1{
+    margin:0;
+    font-size:50px;
+}
+
+header p{
+    margin-top:10px;
+    font-size:16px;
+}
+
+.container{
+    max-width:1100px;
+    margin:auto;
+    padding:30px 20px;
+}
+
+.section-title{
+    margin-top:50px;
+    font-size:24px;
+    font-weight:700;
+    border-right:6px solid #ff6600;
+    padding-right:10px;
+    color:#b30000;
+}
+
+.game-card{
+    background:#fff5f0;
+    border-radius:16px;
+    padding:25px;
+    margin:20px 0;
+    cursor:pointer;
+    transition:0.3s;
+    box-shadow:0 8px 20px rgba(0,0,0,0.08);
+    position:relative;
+    border:2px solid #ff6600;
+}
+
+.game-card:hover{
+    transform:translateY(-5px);
+    background:#ffe6d9;
+}
+
+.star{
+    position:absolute;
+    left:20px;
+    top:20px;
+    font-size:24px;
+    cursor:pointer;
+    color:#ccc;
+}
+
+.star.active{
+    color:gold;
+}
+
+.weekly{
+    background:#ffd6cc;
+}
+
+.hidden{display:none;}
+
+.game-page{
+    background:white;
+    padding:35px;
+    border-radius:18px;
+    box-shadow:0 10px 25px rgba(0,0,0,0.1);
+    border-top:6px solid #ff6600;
+}
+
+h2{color:#b30000;}
+h3{color:#ff6600;}
+
+ul,ol{line-height:1.8;}
+
+button{
+    background:#b30000;
+    color:white;
+    border:none;
+    padding:10px 20px;
+    border-radius:25px;
+    cursor:pointer;
+    margin-bottom:20px;
+}
+
+button:hover{background:#ff6600;}
+
+.example{
+    font-style:italic;
+    color:#555;
+}
+</style>
+</head>
+<body>
+
+<header>
+<h1>הזירה</h1>
+<p>אתר משחקי חברה מקוריים לכל המשפחה</p>
+</header>
+
+<div class="container">
+
+<div id="home">
+    <h2 class="section-title">⭐ משחקים שאהבתי</h2>
+    <div id="favoritesContainer"></div>
+
+    <h2 class="section-title">🌟 משחק השבוע</h2>
+    <div class="game-card weekly" data-id="truthGame">
+        <span class="star" onclick="toggleFavorite(event,'truthGame')">☆</span>
+        <h3 onclick="openGame('truthGame')">📖 מי דובר אמת?</h3>
+        <p onclick="openGame('truthGame')">שני משתתפים רואים תמונה – אחד אומר אמת והשני משקר. הקהל צריך לנחש מי דובר אמת.</p>
+    </div>
+
+    <h2 class="section-title">🔥 משחקים מומלצים</h2>
+    <div class="game-card" data-id="auctionGame">
+        <span class="star" onclick="toggleFavorite(event,'auctionGame')">☆</span>
+        <h3 onclick="openGame('auctionGame')">💰 מכירה פומבית</h3>
+        <p onclick="openGame('auctionGame')">החלפות והצעות – הראשון שמרכיב את שמו המלא מנצח.</p>
+    </div>
+
+    <div class="game-card" data-id="questionGame">
+        <span class="star" onclick="toggleFavorite(event,'questionGame')">☆</span>
+        <h3 onclick="openGame('questionGame')">❓ מה השאלה</h3>
+        <p onclick="openGame('questionGame')">משתתף אחד צריך לגלות את השאלה לפי תשובות המשתתפים.</p>
+    </div>
+
+    <div class="game-card" data-id="marketingGame">
+        <span class="star" onclick="toggleFavorite(event,'marketingGame')">☆</span>
+        <h3 onclick="openGame('marketingGame')">📢 עניין של שיווק</h3>
+        <p onclick="openGame('marketingGame')">שני שחקנים מציגים מוצר הזוי – אחד בעד ואחד נגד. הקהל מחליט מי שכנע יותר.</p>
+    </div>
+</div>
+
+<!-- עמודי משחקים -->
+<div id="truthGame" class="game-page hidden">
+<button onclick="goHome()">⬅ חזרה לדף הבית</button>
+<h2>📖 מי דובר אמת?</h2>
+
+<h3>🎯 מטרת המשחק</h3>
+<p>לזהות מי מבין שני המשתתפים דובר אמת ולגלות מה באמת מופיע בתמונה.</p>
+
+<h3>🧩 ציוד נדרש</h3>
+<ul>
+<li>תמונה יוצאת דופן או מצחיקה (לדוגמא: שפן עושה מדיטציה)</li>
+<li>שני מתנדבים</li>
+<li>שאר המשתתפים כקהל מנחש</li>
+</ul>
+
+<h3>🎮 מהלך המשחק</h3>
+<ol>
+<li>בוחרים שני מתנדבים שרק הם רואים את התמונה.</li>
+<li>המנחה קובע מי אומר אמת ומי משקר.</li>
+<li>כל אחד מהמתנדבים מתאר בתורו את מה שהוא רואה, לדוגמא: <span class="example">(השפן יושב על מזרון ומתמקם במצב מדיטציה, עיניים עצומות)</span></li>
+<li>שאר המשתתפים יכולים לשאול שאלות הבהרה קצרות ולנסות לזהות מי דובר אמת.</li>
+<li>לאחר מכן המנחה חושף את התמונה והתשובה.</li>
+<li>ניתן לשחק מספר סבבים ולהחליף מתנדבים.</li>
+</ol>
+
+<h3>🏆 ניקוד</h3>
+<ul>
+<li>מי שמזהה נכון את דובר האמת מקבל נקודה.</li>
+<li>סבבים מרובים עד לקביעת מנצח.</li>
+</ul>
+</div>
+
+<div id="auctionGame" class="game-page hidden">
+<button onclick="goHome()">⬅ חזרה לדף הבית</button>
+<h2>💰 מכירה פומבית</h2>
+
+<h3>🎯 מטרת המשחק</h3>
+<p>להיות הראשון שמרכיב את השם הפרטי שלך בעזרת קלפי אותיות.</p>
+
+<h3>🧩 הכנות מראש</h3>
+<ol>
+<li>מכינים קלפי אותיות לפי שמות כל המשתתפים. לדוגמא: למשתתף בשם "ליעד" – קלפים עם האותיות: ל | י | ע | ד.</li>
+<li>מערבבים את כל הקלפים יחד.</li>
+<li>מחלקים לכל משתתף מספר קלפים השווה למספר האותיות בשמו.</li>
+</ol>
+
+<h3>🔄 מהלך המשחק</h3>
+<p>בכל סבב מותר לבצע פעולה אחת בלבד:</p>
+
+<ul>
+<li>🔁 החלפה עיוורת – לקחת קלף אקראי ממשתתף אחר ולהחליף בקלף שלך.</li>
+<li>🔒 שמירת קלף – להכריז על קלף כמוגן עד תחילת התור הבא.</li>
+<li>📢 מכירה פומבית – להציע קלף שאינך צריך. שאר המשתתפים מציעים הצעות (קלף אחד או יותר) ואתה בוחר את ההצעה הכי משתלמת.</li>
+</ul>
+
+<h3>🏆 ניצחון</h3>
+<p>מי שמרכיב ראשון את שמו המלא – מניח את הקלפים ומנצח.</p>
+</div>
+
+<div id="questionGame" class="game-page hidden">
+<button onclick="goHome()">⬅ חזרה לדף הבית</button>
+<h2>❓ מה השאלה</h2>
+
+<h3>🎯 מטרת המשחק</h3>
+<p>לגלות מהי השאלה הסודית על סמך התשובות של המשתתפים האחרים.</p>
+
+<h3>🎮 מהלך המשחק</h3>
+<ol>
+<li>בוחרים משתתף אחד שיוצא מהחדר או לא שומע את השאלה.</li>
+<li>שאר המשתתפים בוחרים שאלה סודית קשה לניחוש, לדוגמא: <span class="example">"איזה חיה היית רוצה להיות ליום אחד?" או "איזה תחביב הכי מצחיק לך?"</span></li>
+<li>כל אחד עונה בתורו על השאלה בצורה שמבלבלת את המשתתף שאינו יודע את השאלה.</li>
+<li>המשתתף שאינו יודע את השאלה מנסה לנחש מה הייתה השאלה לפי התשובות בלבד.</li>
+<li>המשחק ממשיך מספר סבבים, וכל פעם מחליפים את המשתתף שאינו יודע.</li>
+</ol>
+</div>
+
+<div id="marketingGame" class="game-page hidden">
+<button onclick="goHome()">⬅ חזרה לדף הבית</button>
+<h2>📢 עניין של שיווק</h2>
+
+<h3>🎯 מטרת המשחק</h3>
+<p>לשכנע את הקהל אם לקנות מוצר דמיוני או להתרחק ממנו.</p>
+
+<h3>🎮 מהלך המשחק</h3>
+<ol>
+<li>בוחרים שני שחקנים.</li>
+<li>נותנים להם מוצר דמיוני ומוזר (לדוגמא: בקבוק מחמד, טרמפולינה ליתושים, שמיכת חימום לעכברים).</li>
+<li>שחקן אחד מציג את המוצר בעד – מסביר למה חייבים אותו.</li>
+<li>השחקן השני מציג למה המוצר גרוע במיוחד ומסביר למה כדאי להימנע ממנו.</li>
+<li>לכל שחקן מוקצב זמן שווה להצגה (לדוגמא: 2–3 דקות).</li>
+<li>בסיום – שאר המשתתפים מצביעים ומכריעים מי ניצח.</li>
+</ol>
+</div>
+
+</div>
+
+<script>
+function openGame(id){
+    document.getElementById("home").style.display="none";
+    document.querySelectorAll(".game-page").forEach(p=>p.classList.add("hidden"));
+    document.getElementById(id).classList.remove("hidden");
+}
+
+function goHome(){
+    document.getElementById("home").style.display="block";
+    document.querySelectorAll(".game-page").forEach(p=>p.classList.add("hidden"));
+}
+
+function getFavorites(){
+    return JSON.parse(localStorage.getItem("favorites")) || [];
+}
+
+function saveFavorites(favs){
+    localStorage.setItem("favorites",JSON.stringify(favs));
+    renderFavorites();
+    updateStars();
+}
+
+function toggleFavorite(event,id){
+    event.stopPropagation();
+    let favs=getFavorites();
+    if(favs.includes(id)){
+        favs=favs.filter(f=>f!==id);
+    }else{
+        favs.push(id);
+    }
+    saveFavorites(favs);
+}
+
+function updateStars(){
+    let favs=getFavorites();
+    document.querySelectorAll(".game-card").forEach(card=>{
+        let id=card.getAttribute("data-id");
+        let star=card.querySelector(".star");
+        if(favs.includes(id)){
+            star.textContent="★";
+            star.classList.add("active");
+        }else{
+            star.textContent="☆";
+            star.classList.remove("active");
+        }
+    });
+}
+
+function renderFavorites(){
+    let favs=getFavorites();
+    let container=document.getElementById("favoritesContainer");
+    container.innerHTML="";
+    if(favs.length===0){
+        container.innerHTML="<p>עדיין לא סימנת משחקים.</p>";
+        return;
+    }
+    favs.forEach(id=>{
+        let original=document.querySelector(`.game-card[data-id="${id}"]`);
+        if(original){
+            let clone=original.cloneNode(true);
+            clone.onclick=()=>openGame(id);
+            container.appendChild(clone);
+        }
+    });
+}
+
+updateStars();
+renderFavorites();
+</script>
+
+</body>
+</html>
